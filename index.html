@@ -3,345 +3,429 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sana Özel 💜</title>
+    <title>Sana Özel</title>
     <style>
-        body {
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Poppins:wght@300;400;500&display=swap');
+
+        * {
             margin: 0;
             padding: 0;
-            background-color: #3b0917;
-            background-image: 
-                radial-gradient(circle at 50% 50%, rgba(128, 0, 32, 0.6) 0%, rgba(20, 2, 7, 0.9) 100%),
-                radial-gradient(rgba(180, 40, 80, 0.25) 2px, transparent 2px),
-                radial-gradient(rgba(140, 20, 50, 0.2) 2px, transparent 2px);
-            background-size: 100% 100%, 30px 30px, 30px 30px;
-            background-position: 0 0, 0 0, 15px 15px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            background: linear-gradient(135deg, #fff0f3 0%, #fce4ec 50%, #f8bbd0 100%);
+            font-family: 'Poppins', sans-serif;
             overflow: hidden;
-            color: #fff;
-            text-align: center;
+            transition: background 1.5s ease;
         }
 
-        .container {
-            background: rgba(45, 5, 15, 0.65);
-            border: 1px solid rgba(255, 105, 180, 0.3);
-            padding: 40px 30px;
-            border-radius: 24px;
-            backdrop-filter: blur(14px);
-            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(255, 20, 147, 0.15);
-            max-width: 400px;
-            width: 85%;
-            animation: fadeIn 1s ease-in-out;
-            position: relative;
-            z-index: 2;
+        body.night-mode {
+            background: radial-gradient(circle at center, #2c1e2e 0%, #140d16 100%);
         }
 
-        .heart {
-            font-size: 75px;
-            filter: drop-shadow(0 0 15px rgba(186, 85, 211, 0.8));
-            animation: heartbeat 1.2s infinite;
-            cursor: pointer;
-            margin-bottom: 15px;
-            user-select: none;
-        }
-
-        @keyframes heartbeat {
-            0% { transform: scale(1); }
-            15% { transform: scale(1.3); }
-            30% { transform: scale(1); }
-            45% { transform: scale(1.25); }
-            60% { transform: scale(1); }
-        }
-
-        h1 {
-            font-size: 24px;
-            margin-bottom: 12px;
-            font-weight: 600;
-            color: #f8bbd0;
-            text-shadow: 0 2px 6px rgba(0,0,0,0.5);
-        }
-
-        p {
-            font-size: 16px;
-            line-height: 1.6;
-            margin-bottom: 25px;
-            opacity: 0.95;
-            min-height: 50px;
-            color: #fce4ec;
-        }
-
-        .btn {
-            background-color: #fff;
-            color: #7b1fa2;
-            border: none;
-            padding: 13px 28px;
-            font-size: 16px;
-            font-weight: bold;
-            border-radius: 30px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-        }
-
-        .btn:hover {
-            background-color: #ba68c8;
-            color: #fff;
-            transform: translateY(-2px);
-        }
-
-        .btn-gift {
-            background: linear-gradient(45deg, #ffd700, #ffae00);
-            color: #5c2c00;
-            animation: pulseBtn 1.5s infinite;
-        }
-
-        @keyframes pulseBtn {
-            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7); }
-            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(255, 215, 0, 0); }
-            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
-        }
-
-        /* Gelişmiş Çiçek Sahnesi */
-        .flower-scene {
-            display: none;
+        /* Ekranlar arası geçiş */
+        .screen {
+            position: absolute;
+            display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            animation: fadeIn 1s ease forwards;
-        }
-
-        .flower-wrapper {
-            position: relative;
-            width: 240px;
-            height: 300px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .stem {
-            position: absolute;
-            bottom: 5px;
-            width: 6px;
-            height: 0;
-            background: linear-gradient(to top, #1b4332, #52b788);
-            border-radius: 3px;
-            animation: growStem 1s ease-out forwards;
-        }
-
-        .leaf {
-            position: absolute;
-            width: 50px;
-            height: 28px;
-            background: linear-gradient(135deg, #40916c, #2d6a4f);
-            border-radius: 0 50% 0 50%;
+            text-align: center;
+            padding: 30px;
+            max-width: 90%;
+            width: 500px;
             opacity: 0;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            pointer-events: none;
+            transform: translateY(20px) scale(0.95);
+            transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
 
-        .leaf.left {
-            bottom: 80px;
-            left: 60px;
-            transform: rotate(-30deg) scale(0);
-            animation: growLeafLeft 0.8s ease-out 0.7s forwards;
+        .screen.active {
+            opacity: 1;
+            pointer-events: all;
+            transform: translateY(0) scale(1);
         }
 
-        .leaf.right {
-            bottom: 50px;
-            right: 60px;
-            border-radius: 50% 0 50% 0;
-            transform: rotate(30deg) scale(0);
-            animation: growLeafRight 0.8s ease-out 0.9s forwards;
+        /* Kart Görünümü */
+        .card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 45px 35px;
+            border-radius: 28px;
+            box-shadow: 0 20px 45px rgba(216, 27, 96, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.8);
         }
 
-        .bloom {
-            position: absolute;
-            top: 25px;
-            width: 160px;
-            height: 160px;
+        .quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.65rem;
+            color: #4a1525;
+            line-height: 1.55;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .message {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #6d1b36;
+            line-height: 1.5;
+            margin-bottom: 35px;
+            font-weight: 500;
+        }
+
+        /* Buton Tasarımı */
+        .btn {
+            background: linear-gradient(45deg, #d81b60, #ec407a);
+            color: #fff;
+            border: none;
+            padding: 15px 38px;
+            font-size: 1.05rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(216, 27, 96, 0.35);
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(216, 27, 96, 0.45);
+        }
+
+        .btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* Buket Sahnesi */
+        #bouquet-screen {
+            width: 100vw;
+            height: 100vh;
+            max-width: 100%;
+            padding: 0;
+        }
+
+        .bouquet-container {
+            position: relative;
+            width: 100%;
+            max-width: 460px;
+            height: 560px;
             display: flex;
             justify-content: center;
             align-items: center;
         }
 
-        .petal-layer {
-            position: absolute;
+        svg#bouquet-svg {
             width: 100%;
             height: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            overflow: visible;
+            filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.45));
         }
 
-        .petal {
-            position: absolute;
-            width: 42px;
-            height: 80px;
-            background: radial-gradient(circle at 50% 15%, #f3e5f5, #ab47bc 65%, #4a148c);
-            border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
-            transform-origin: bottom center;
-            bottom: 50%;
+        /* Birleşme sonrası hafif salınım */
+        .bouquet-sway {
+            transform-origin: 200px 480px;
+            animation: sway 4.5s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-1.5deg); }
+            50% { transform: rotate(1.5deg); }
+        }
+
+        /* Parçaların havadan gelişi */
+        .piece {
             opacity: 0;
-            box-shadow: inset 0 0 12px rgba(255,255,255,0.5), 0 0 8px rgba(171, 71, 188, 0.4);
-            transform: rotate(var(--deg)) scale(0);
+            transform: translate(var(--tx, 0px), var(--ty, -300px)) rotate(var(--rot, 45deg)) scale(0.4);
+            transform-box: fill-box;
+            transform-origin: center;
+            transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+            transition-delay: var(--delay, 0s);
         }
 
-        .outer .petal {
-            animation: bloomOuter 0.8s ease-out var(--delay) forwards;
+        .assembled .piece {
+            opacity: 1;
+            transform: translate(0, 0) rotate(0deg) scale(1);
         }
 
-        .inner .petal {
-            width: 35px;
-            height: 65px;
-            background: radial-gradient(circle at 50% 15%, #ffffff, #e040fb 60%, #7b1fa2);
-            animation: bloomInner 0.7s ease-out var(--delay) forwards;
-        }
-
-        .center-core {
+        /* Alt Not */
+        .final-note {
             position: absolute;
-            width: 44px;
-            height: 44px;
-            background: radial-gradient(circle, #fff 20%, #ffb703 70%, #ff8f00 100%);
-            border-radius: 50%;
-            z-index: 10;
-            transform: scale(0);
-            box-shadow: 0 0 20px rgba(255, 183, 3, 0.9), inset 0 0 8px rgba(255,255,255,0.8);
-            animation: popCenter 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) 2.6s forwards;
+            bottom: 35px;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.4rem;
+            color: #fce4ec;
+            text-shadow: 0 2px 15px rgba(248, 187, 208, 0.6);
+            opacity: 0;
+            transform: translateY(15px);
+            transition: all 1.2s ease 2.8s;
         }
 
+        .assembled ~ .final-note {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Parıltılar */
         .sparkle {
             position: absolute;
-            width: 6px;
-            height: 6px;
+            width: 5px;
+            height: 5px;
             background: #fff;
             border-radius: 50%;
-            box-shadow: 0 0 10px #ffeb3b;
+            box-shadow: 0 0 10px #fff, 0 0 20px #f48fb1;
             opacity: 0;
-            animation: sparkleAnim 1.5s ease-in-out infinite;
-        }
-        .s1 { top: 20px; left: 40px; animation-delay: 2.7s; }
-        .s2 { top: 40px; right: 30px; animation-delay: 3s; }
-        .s3 { bottom: 60px; left: 50px; animation-delay: 2.9s; }
-
-        .gift-note {
-            margin-top: 15px;
-            font-size: 20px;
-            font-weight: bold;
-            color: #f3e5f5;
-            text-shadow: 0 2px 6px rgba(0,0,0,0.6);
-            opacity: 0;
-            animation: fadeIn 1s ease 2.8s forwards;
+            pointer-events: none;
+            animation: twinkle var(--dur, 3s) ease-in-out infinite;
+            animation-delay: var(--sdelay, 0s);
         }
 
-        @keyframes growStem { to { height: 165px; } }
-        @keyframes growLeafLeft { to { opacity: 1; transform: rotate(-30deg) scale(1); } }
-        @keyframes growLeafRight { to { opacity: 1; transform: rotate(30deg) scale(1); } }
-        
-        @keyframes bloomOuter { 
-            0% { opacity: 0; transform: rotate(var(--deg)) scale(0); }
-            100% { opacity: 0.95; transform: rotate(var(--deg)) scale(1); } 
-        }
-        @keyframes bloomInner { 
-            0% { opacity: 0; transform: rotate(var(--deg)) scale(0); }
-            100% { opacity: 1; transform: rotate(var(--deg)) scale(0.85); } 
-        }
-        @keyframes popCenter { 0% { transform: scale(0); } 100% { transform: scale(1); } }
-        
-        @keyframes sparkleAnim {
-            0%, 100% { transform: scale(0.5); opacity: 0; }
-            50% { transform: scale(1.2); opacity: 1; }
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.3) translateY(0); }
+            50% { opacity: 0.9; transform: scale(1.2) translateY(-20px); }
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <!-- Mesaj Ekranı -->
-        <div id="card-content">
-            <div class="heart" onclick="nextStep()">💜</div>
-            <h1 id="title">İyi ki Varsın</h1>
-            <p id="message">Üstüne tıklayarak sürprizi görebilirsin...</p>
-            <button class="btn" id="action-btn" onclick="nextStep()">Tıkla ve Gör</button>
-        </div>
+    <!-- 1. EKRAN -->
+    <div class="screen active card" id="screen-1">
+        <p class="quote">"Bazı insanlar çiçek gibidir; gülüşleriyle en sıradan günü bile bahara çevirirler."</p>
+        <button class="btn" onclick="goToScreen2()">Tıkla ve Gör</button>
+    </div>
 
-        <!-- Gelişmiş Çiçek Animasyonu Ekranı -->
-        <div class="flower-scene" id="flower-scene">
-            <div class="flower-wrapper">
-                <div class="stem"></div>
-                <div class="leaf left"></div>
-                <div class="leaf right"></div>
-                
-                <div class="bloom">
-                    <!-- Dış Yapraklar -->
-                    <div class="petal-layer outer">
-                        <div class="petal" style="--deg: 0deg; --delay: 1.0s;"></div>
-                        <div class="petal" style="--deg: 45deg; --delay: 1.1s;"></div>
-                        <div class="petal" style="--deg: 90deg; --delay: 1.2s;"></div>
-                        <div class="petal" style="--deg: 135deg; --delay: 1.3s;"></div>
-                        <div class="petal" style="--deg: 180deg; --delay: 1.4s;"></div>
-                        <div class="petal" style="--deg: 225deg; --delay: 1.5s;"></div>
-                        <div class="petal" style="--deg: 270deg; --delay: 1.6s;"></div>
-                        <div class="petal" style="--deg: 315deg; --delay: 1.7s;"></div>
-                    </div>
-                    <!-- İç Yapraklar -->
-                    <div class="petal-layer inner">
-                        <div class="petal" style="--deg: 22.5deg; --delay: 1.8s;"></div>
-                        <div class="petal" style="--deg: 67.5deg; --delay: 1.9s;"></div>
-                        <div class="petal" style="--deg: 112.5deg; --delay: 2.0s;"></div>
-                        <div class="petal" style="--deg: 157.5deg; --delay: 2.1s;"></div>
-                        <div class="petal" style="--deg: 202.5deg; --delay: 2.2s;"></div>
-                        <div class="petal" style="--deg: 247.5deg; --delay: 2.3s;"></div>
-                        <div class="petal" style="--deg: 292.5deg; --delay: 2.4s;"></div>
-                        <div class="petal" style="--deg: 337.5deg; --delay: 2.5s;"></div>
-                    </div>
-                    <div class="center-core"></div>
-                </div>
+    <!-- 2. EKRAN -->
+    <div class="screen card" id="screen-2">
+        <p class="message">Senin kadar güzel değil ama<br>içimden geldi...</p>
+        <button class="btn" onclick="showBouquet()">Görülmeye Hazır</button>
+    </div>
 
-                <div class="sparkle s1"></div>
-                <div class="sparkle s2"></div>
-                <div class="sparkle s3"></div>
-            </div>
-            <div class="gift-note">Bu çiçek senin için güzelim 🌸💜</div>
+    <!-- 3. EKRAN: HAREKETLİ LİLYUM BUKETİ -->
+    <div class="screen" id="bouquet-screen">
+        <div class="bouquet-container" id="sparkles-layer">
+            <svg id="bouquet-svg" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <!-- Lilyum Yaprak Gradyanları -->
+                    <linearGradient id="petalWhite" x1="0%" y1="100%" x2="0%" y2="0%">
+                        <stop offset="0%" stop-color="#f8bbd0"/>
+                        <stop offset="30%" stop-color="#fce4ec"/>
+                        <stop offset="100%" stop-color="#ffffff"/>
+                    </linearGradient>
+                    <linearGradient id="petalPink" x1="0%" y1="100%" x2="0%" y2="0%">
+                        <stop offset="0%" stop-color="#ad1457"/>
+                        <stop offset="40%" stop-color="#ec407a"/>
+                        <stop offset="100%" stop-color="#fce4ec"/>
+                    </linearGradient>
+                    <!-- Yaprak / Sap Gradyanı -->
+                    <linearGradient id="leafGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                        <stop offset="0%" stop-color="#1b5e20"/>
+                        <stop offset="55%" stop-color="#388e3c"/>
+                        <stop offset="100%" stop-color="#66bb6a"/>
+                    </linearGradient>
+                    <!-- Buket Kağıdı Gradyanı -->
+                    <linearGradient id="paperBack" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#f5e6d3"/>
+                        <stop offset="100%" stop-color="#d7b89c"/>
+                    </linearGradient>
+                    <linearGradient id="paperFront" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fff8f0"/>
+                        <stop offset="100%" stop-color="#e6cdb5"/>
+                    </linearGradient>
+                    <!-- Kurdele Gradyanı -->
+                    <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#c2185b"/>
+                        <stop offset="50%" stop-color="#f06292"/>
+                        <stop offset="100%" stop-color="#ad1457"/>
+                    </linearGradient>
+                </defs>
+
+                <g id="bouquet-group">
+                    <!-- 1. ARKA BUKET KAĞIDI -->
+                    <path class="piece" style="--tx:-260px; --ty:-180px; --rot:-55deg; --delay:0.1s;"
+                          d="M200,455 L95,180 Q150,150 200,170 Z" fill="url(#paperBack)" stroke="#cbb094" stroke-width="1.5"/>
+                    <path class="piece" style="--tx:260px; --ty:-180px; --rot:55deg; --delay:0.15s;"
+                          d="M200,455 L305,180 Q250,150 200,170 Z" fill="url(#paperBack)" stroke="#cbb094" stroke-width="1.5"/>
+                    <path class="piece" style="--tx:0px; --ty:-320px; --rot:15deg; --delay:0.2s;"
+                          d="M120,185 Q200,110 280,185 L200,455 Z" fill="#ebd5c0" stroke="#cbb094" stroke-width="1.5"/>
+
+                    <!-- 2. YEŞİL YAPRAKLAR (Ayrı ayrı havadan gelir) -->
+                    <path class="piece" style="--tx:-240px; --ty:-80px; --rot:-70deg; --delay:0.35s;"
+                          d="M195,380 Q100,290 65,175 Q140,235 195,380 Z" fill="url(#leafGrad)"/>
+                    <path class="piece" style="--tx:240px; --ty:-80px; --rot:70deg; --delay:0.4s;"
+                          d="M205,380 Q300,290 335,175 Q260,235 205,380 Z" fill="url(#leafGrad)"/>
+                    <path class="piece" style="--tx:-180px; --ty:-260px; --rot:-40deg; --delay:0.45s;"
+                          d="M190,340 Q135,200 130,90 Q175,185 190,340 Z" fill="#2e7d32"/>
+                    <path class="piece" style="--tx:180px; --ty:-260px; --rot:40deg; --delay:0.5s;"
+                          d="M210,340 Q265,200 270,90 Q225,185 210,340 Z" fill="#2e7d32"/>
+                    <path class="piece" style="--tx:-150px; --ty:120px; --rot:-90deg; --delay:0.55s;"
+                          d="M190,360 Q110,340 60,280 Q140,295 190,360 Z" fill="#43a047"/>
+                    <path class="piece" style="--tx:150px; --ty:120px; --rot:90deg; --delay:0.6s;"
+                          d="M210,360 Q290,340 340,280 Q260,295 210,360 Z" fill="#43a047"/>
+
+                    <!-- 3. SAPLAR -->
+                    <path class="piece" style="--tx:0px; --ty:280px; --rot:0deg; --delay:0.3s;"
+                          d="M200,475 L200,145" stroke="#2e7d32" stroke-width="6" stroke-linecap="round"/>
+                    <path class="piece" style="--tx:-120px; --ty:250px; --rot:-35deg; --delay:0.35s;"
+                          d="M200,475 Q170,320 125,215" fill="none" stroke="#388e3c" stroke-width="5" stroke-linecap="round"/>
+                    <path class="piece" style="--tx:120px; --ty:250px; --rot:35deg; --delay:0.4s;"
+                          d="M200,475 Q230,320 275,215" fill="none" stroke="#388e3c" stroke-width="5" stroke-linecap="round"/>
+
+                    <!-- 4. LİLYUM 1 (Sol - Pembe Beyaz) -->
+                    <g transform="translate(125, 210) rotate(-25)">
+                        <path class="piece" style="--tx:-260px; --ty:-140px; --rot:-80deg; --delay:0.75s;"
+                              d="M0,0 C-18,-25 -16,-65 0,-78 C16,-65 18,-25 0,0 Z" fill="url(#petalWhite)" stroke="#f48fb1" stroke-width="0.8"/>
+                        <path class="piece" style="--tx:-290px; --ty:40px; --rot:-120deg; --delay:0.85s;"
+                              d="M0,0 C-18,-25 -16,-65 0,-78 C16,-65 18,-25 0,0 Z" transform="rotate(-60)" fill="url(#petalPink)"/>
+                        <path class="piece" style="--tx:-160px; --ty:220px; --rot:-50deg; --delay:0.95s;"
+                              d="M0,0 C-18,-25 -16,-65 0,-78 C16,-65 18,-25 0,0 Z" transform="rotate(-120)" fill="url(#petalWhite)" stroke="#f48fb1" stroke-width="0.8"/>
+                        <path class="piece" style="--tx:80px; --ty:260px; --rot:90deg; --delay:1.05s;"
+                              d="M0,0 C-18,-25 -16,-65 0,-78 C16,-65 18,-25 0,0 Z" transform="rotate(180)" fill="url(#petalPink)"/>
+                        <path class="piece" style="--tx:200px; --ty:100px; --rot:110deg; --delay:1.15s;"
+                              d="M0,0 C-18,-25 -16,-65 0,-78 C16,-65 18,-25 0,0 Z" transform="rotate(120)" fill="url(#petalWhite)" stroke="#f48fb1" stroke-width="0.8"/>
+                        <path class="piece" style="--tx:120px; --ty:-220px; --rot:65deg; --delay:1.25s;"
+                              d="M0,0 C-18,-25 -16,-65 0,-78 C16,-65 18,-25 0,0 Z" transform="rotate(60)" fill="url(#petalPink)"/>
+                        <!-- Polen / Tohumlar -->
+                        <g class="piece" style="--tx:-100px; --ty:-250px; --rot:180deg; --delay:1.45s;">
+                            <line x1="0" y1="0" x2="-10" y2="-28" stroke="#c5e1a5" stroke-width="2"/>
+                            <ellipse cx="-10" cy="-29" rx="4" ry="2.2" fill="#e65100"/>
+                            <line x1="0" y1="0" x2="10" y2="-26" stroke="#c5e1a5" stroke-width="2"/>
+                            <ellipse cx="10" cy="-27" rx="4" ry="2.2" fill="#e65100"/>
+                            <line x1="0" y1="0" x2="0" y2="-32" stroke="#c5e1a5" stroke-width="2"/>
+                            <ellipse cx="0" cy="-33" rx="4.5" ry="2.5" fill="#d84315"/>
+                            <circle cx="0" cy="0" r="5" fill="#fce4ec"/>
+                        </g>
+                    </g>
+
+                    <!-- 5. LİLYUM 2 (Sağ - Pembe Beyaz) -->
+                    <g transform="translate(275, 210) rotate(25)">
+                        <path class="piece" style="--tx:260px; --ty:-160px; --rot:80deg; --delay:0.8s;"
+                              d="M0,0 C-18,-25 -16,-65 0,-78 C16,-65 18,-25 0,0 Z" fill="url(#petalWhite)" stroke="#f48fb1" stroke-width="0.8"/>
+                        <path class="piece" style="--tx:290px; --ty:20px; --rot:120deg; --delay:0.9s;"
+                              d="M0,0 C-18,-25 -16,-65 0,-78 C16,-65 18,-25 0,0 Z" transform="rotate(60)" fill="url(#petalPink)"/>
+                        <path class="piece" style="--tx:190px; --ty:220px; --rot:50deg; --delay:1.0s;"
+                              d="M0,0 C-18,-25 -16,-65 0,-78 C16,-65 18,-25 0,0 Z" transform="rotate(120)" fill="url(#petalWhite)" stroke="#f48fb1" stroke-width="0.8"/>
+                        <path class="piece" style="--tx:-80px; --ty:260px; --rot:-90deg; --delay:1.1s;"
+                              d="M0,0 C-18,-25 -16,-65 0,-78 C16,-65 18,-25 0,0 Z" transform="rotate(180)" fill="url(#petalPink)"/>
+                        <path class="piece" style="--tx:-200px; --ty:100px; --rot:-110deg; --delay:1.2s;"
+                              d="M0,0 C-18,-25 -16,-65 0,-78 C16,-65 18,-25 0,0 Z" transform="rotate(-120)" fill="url(#petalWhite)" stroke="#f48fb1" stroke-width="0.8"/>
+                        <path class="piece" style="--tx:-120px; --ty:-220px; --rot:-65deg; --delay:1.3s;"
+                              d="M0,0 C-18,-25 -16,-65 0,-78 C16,-65 18,-25 0,0 Z" transform="rotate(-60)" fill="url(#petalPink)"/>
+                        <!-- Polen / Tohumlar -->
+                        <g class="piece" style="--tx:100px; --ty:-250px; --rot:-180deg; --delay:1.5s;">
+                            <line x1="0" y1="0" x2="-10" y2="-28" stroke="#c5e1a5" stroke-width="2"/>
+                            <ellipse cx="-10" cy="-29" rx="4" ry="2.2" fill="#e65100"/>
+                            <line x1="0" y1="0" x2="10" y2="-26" stroke="#c5e1a5" stroke-width="2"/>
+                            <ellipse cx="10" cy="-27" rx="4" ry="2.2" fill="#e65100"/>
+                            <line x1="0" y1="0" x2="0" y2="-32" stroke="#c5e1a5" stroke-width="2"/>
+                            <ellipse cx="0" cy="-33" rx="4.5" ry="2.5" fill="#d84315"/>
+                            <circle cx="0" cy="0" r="5" fill="#fce4ec"/>
+                        </g>
+                    </g>
+
+                    <!-- 6. LİLYUM 3 (Merkez - Büyük Ana Lilyum) -->
+                    <g transform="translate(200, 145) scale(1.15)">
+                        <path class="piece" style="--tx:0px; --ty:-320px; --rot:-45deg; --delay:1.1s;"
+                              d="M0,0 C-20,-28 -18,-72 0,-86 C18,-72 20,-28 0,0 Z" fill="url(#petalWhite)" stroke="#f06292" stroke-width="0.9"/>
+                        <path class="piece" style="--tx:280px; --ty:-220px; --rot:90deg; --delay:1.2s;"
+                              d="M0,0 C-20,-28 -18,-72 0,-86 C18,-72 20,-28 0,0 Z" transform="rotate(60)" fill="url(#petalPink)"/>
+                        <path class="piece" style="--tx:260px; --ty:160px; --rot:135deg; --delay:1.3s;"
+                              d="M0,0 C-20,-28 -18,-72 0,-86 C18,-72 20,-28 0,0 Z" transform="rotate(120)" fill="url(#petalWhite)" stroke="#f06292" stroke-width="0.9"/>
+                        <path class="piece" style="--tx:0px; --ty:310px; --rot:60deg; --delay:1.4s;"
+                              d="M0,0 C-20,-28 -18,-72 0,-86 C18,-72 20,-28 0,0 Z" transform="rotate(180)" fill="url(#petalPink)"/>
+                        <path class="piece" style="--tx:-260px; --ty:160px; --rot:-135deg; --delay:1.5s;"
+                              d="M0,0 C-20,-28 -18,-72 0,-86 C18,-72 20,-28 0,0 Z" transform="rotate(-120)" fill="url(#petalWhite)" stroke="#f06292" stroke-width="0.9"/>
+                        <path class="piece" style="--tx:-280px; --ty:-220px; --rot:-90deg; --delay:1.6s;"
+                              d="M0,0 C-20,-28 -18,-72 0,-86 C18,-72 20,-28 0,0 Z" transform="rotate(-60)" fill="url(#petalPink)"/>
+                        <!-- Merkez Tohumlar -->
+                        <g class="piece" style="--tx:0px; --ty:-280px; --rot:360deg; --delay:1.85s;">
+                            <line x1="0" y1="0" x2="-14" y2="-30" stroke="#aed581" stroke-width="2.2"/>
+                            <ellipse cx="-14" cy="-31" rx="4.5" ry="2.4" fill="#e65100"/>
+                            <line x1="0" y1="0" x2="14" y2="-30" stroke="#aed581" stroke-width="2.2"/>
+                            <ellipse cx="14" cy="-31" rx="4.5" ry="2.4" fill="#e65100"/>
+                            <line x1="0" y1="0" x2="-6" y2="-38" stroke="#aed581" stroke-width="2.2"/>
+                            <ellipse cx="-6" cy="-39" rx="4.5" ry="2.4" fill="#bf360c"/>
+                            <line x1="0" y1="0" x2="7" y2="-36" stroke="#aed581" stroke-width="2.2"/>
+                            <ellipse cx="7" cy="-37" rx="4.5" ry="2.4" fill="#bf360c"/>
+                            <circle cx="0" cy="0" r="6" fill="#fff"/>
+                        </g>
+                    </g>
+
+                    <!-- 7. ÖN BUKET KAĞIDI (Alt kısımdan uçup kapanır) -->
+                    <path class="piece" style="--tx:-250px; --ty:240px; --rot:-40deg; --delay:2.0s;"
+                          d="M200,455 L110,275 L210,330 Z" fill="url(#paperFront)" stroke="#d7b89c" stroke-width="1.5"/>
+                    <path class="piece" style="--tx:250px; --ty:240px; --rot:40deg; --delay:2.05s;"
+                          d="M200,455 L290,275 L190,330 Z" fill="url(#paperFront)" stroke="#d7b89c" stroke-width="1.5"/>
+                    <path class="piece" style="--tx:0px; --ty:300px; --rot:0deg; --delay:2.15s;"
+                          d="M168,455 L232,455 L220,360 L180,360 Z" fill="#ebd5c0" stroke="#d7b89c" stroke-width="1.2"/>
+
+                    <!-- 8. KURDELE & FİYONK -->
+                    <g class="piece" style="--tx:0px; --ty:260px; --rot:-180deg; --delay:2.35s;">
+                        <!-- Kurdele Kuyrukları -->
+                        <path d="M192,380 Q175,425 155,445 L170,440 Q188,415 198,382 Z" fill="#c2185b"/>
+                        <path d="M208,380 Q225,425 245,445 L230,440 Q212,415 202,382 Z" fill="#c2185b"/>
+                        <!-- Fiyonk Kanatları -->
+                        <path d="M200,375 C165,345 145,390 200,382 Z" fill="url(#ribbonGrad)"/>
+                        <path d="M200,375 C235,345 255,390 200,382 Z" fill="url(#ribbonGrad)"/>
+                        <!-- Kurdele Bandı ve Düğüm -->
+                        <rect x="176" y="368" width="48" height="14" rx="5" fill="url(#ribbonGrad)"/>
+                        <circle cx="200" cy="375" r="8" fill="#ad1457"/>
+                    </g>
+                </g>
+            </svg>
         </div>
+        <p class="final-note">İyi ki varsın...</p>
     </div>
 
     <script>
-        const messages = [
-            { title: "Seninle Her An...", text: "Dünyanın en güzel ve en değerli insanısın. İyi ki hayatımdasın! 🥰" },
-            { title: "Birlikte Çok Güzeliz", text: "Gülüşün her şeye bedel. Seni çok ama çok seviyorum! ✨" },
-            { title: "Sonsuza Kadar...", text: "Seninle geçirdiğim her saniye paha biçilemez. 💜" }
-        ];
+        function goToScreen2() {
+            document.getElementById('screen-1').classList.remove('active');
+            setTimeout(() => {
+                document.getElementById('screen-2').classList.add('active');
+            }, 350);
+        }
 
-        let index = -1;
-        let isLastStep = false;
+        function showBouquet() {
+            document.getElementById('screen-2').classList.remove('active');
+            document.body.classList.add('night-mode');
 
-        function nextStep() {
-            if (isLastStep) {
-                document.getElementById("card-content").style.display = "none";
-                document.getElementById("flower-scene").style.display = "flex";
-                return;
-            }
+            setTimeout(() => {
+                const bouquetScreen = document.getElementById('bouquet-screen');
+                const bouquetGroup = document.getElementById('bouquet-group');
+                bouquetScreen.classList.add('active');
 
-            index++;
-            document.getElementById("title").innerText = messages[index].title;
-            document.getElementById("message").innerText = messages[index].text;
+                // Parçaların birleşmesini tetikle
+                setTimeout(() => {
+                    bouquetGroup.classList.add('assembled');
+                    createSparkles();
+                }, 150);
 
-            if (index === messages.length - 1) {
-                isLastStep = true;
-                const btn = document.getElementById("action-btn");
-                btn.innerText = "Hediyeni Al 🎁";
-                btn.classList.add("btn-gift");
+                // Birleşme tamamlandıktan sonra hafif salınım animasyonunu başlat
+                setTimeout(() => {
+                    bouquetGroup.classList.add('bouquet-sway');
+                }, 3800);
+            }, 400);
+        }
+
+        function createSparkles() {
+            const layer = document.getElementById('sparkles-layer');
+            for (let i = 0; i < 22; i++) {
+                const s = document.createElement('div');
+                s.className = 'sparkle';
+                s.style.left = Math.random() * 100 + '%';
+                s.style.top = (10 + Math.random() * 75) + '%';
+                s.style.setProperty('--dur', (2.5 + Math.random() * 3) + 's');
+                s.style.setProperty('--sdelay', (1.5 + Math.random() * 2.5) + 's');
+                layer.appendChild(s);
             }
         }
     </script>
-
 </body>
 </html>
